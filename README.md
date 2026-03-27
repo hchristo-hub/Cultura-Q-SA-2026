@@ -1,0 +1,1 @@
+# Cultura-Q-SA-2026
