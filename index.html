@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pesquisa de Cultura Q&SA – Flavor/Lugano</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --verde:#1a5f3c;--verde2:#2d8a5e;--verde-pale:#e8f5ee;
+  --dourado:#b8860b;--dourado-pale:#fdf5e0;
+  --page:#f0f4f1;--card:#fff;--text:#18281e;--muted:#4e6458;--border:#cde0d4;
+  --r:14px;--sh:0 2px 12px rgba(26,95,60,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--page);color:var(--text);line-height:1.7;min-height:100vh;}
+
+/* HEADER */
+.hdr{background:var(--verde);padding:0;overflow:hidden;position:relative;}
+.hdr-inner{max-width:760px;margin:0 auto;padding:2.5rem 1.5rem 2rem;}
+.hdr-tag{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:.25rem .9rem;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.85);margin-bottom:1rem;}
+.hdr h1{font-family:'DM Serif Display',serif;font-size:1.7rem;color:white;line-height:1.25;margin-bottom:1.5rem;}
+.hdr-card{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:1.2rem 1.4rem;font-size:.875rem;color:rgba(255,255,255,.92);}
+.hdr-card p{margin-bottom:.5rem;}
+.hdr-card p:last-child{margin-bottom:0;}
+.hdr-card ul{padding-left:1.2rem;margin:.3rem 0 .5rem;}
+.hdr-card li{margin-bottom:.25rem;}
+.hdr-card strong{color:white;}
+
+/* PROGRESS */
+.prog{background:var(--verde-pale);border-bottom:1px solid var(--border);padding:.75rem 1.5rem;position:sticky;top:0;z-index:99;backdrop-filter:blur(8px);}
+.prog-row{display:flex;justify-content:space-between;align-items:center;max-width:760px;margin:0 auto;font-size:.78rem;color:var(--muted);margin-bottom:.4rem;}
+.prog-bar{max-width:760px;margin:0 auto;background:var(--border);border-radius:999px;height:6px;}
+.prog-fill{background:var(--verde);height:100%;border-radius:999px;transition:width .35s ease;}
+
+/* MAIN */
+.wrap{max-width:760px;margin:0 auto;padding:1.8rem 1rem 6rem;}
+
+/* SECTION CARD */
+.section{background:var(--card);border:1px solid var(--border);border-radius:var(--r);margin-bottom:1.4rem;overflow:hidden;box-shadow:var(--sh);}
+.section-hd{display:flex;align-items:center;gap:.7rem;padding:.9rem 1.4rem;color:white;}
+.sec-ic{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:1.05rem;flex-shrink:0;}
+.sec-info h3{font-size:.95rem;font-weight:600;}
+.sec-info small{font-size:.72rem;opacity:.82;}
+.section-body{padding:.5rem 1.4rem 1.2rem;}
+
+/* INFO CARD */
+.info-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:1.2rem 1.4rem;margin-bottom:1.4rem;box-shadow:var(--sh);}
+.info-card h2{font-size:.92rem;font-weight:600;color:var(--verde);margin-bottom:.7rem;}
+.info-card ul{padding-left:1.1rem;font-size:.84rem;color:var(--muted);}
+.info-card li{margin-bottom:.2rem;}
+.escala-tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.8rem;}
+.et{background:var(--verde-pale);border:1px solid var(--border);border-radius:8px;padding:.25rem .6rem;font-size:.74rem;}
+.et strong{color:var(--verde);}
+
+/* IDENTIFICAÇÃO */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-bottom:.85rem;}
+.fg{display:flex;flex-direction:column;gap:.3rem;}
+.fg label{font-size:.78rem;font-weight:600;color:var(--verde);}
+.fg input,.fg select{padding:.5rem .8rem;border:1px solid var(--border);border-radius:8px;font-size:.86rem;background:#fff;color:var(--text);font-family:inherit;transition:border .15s;}
+.fg input:focus,.fg select:focus{outline:none;border-color:var(--verde);}
+.fg input.erro,.fg select.erro{border-color:#b03a2e;}
+.nota-obr{font-size:.74rem;color:var(--muted);margin-top:.3rem;}
+.obr{color:#b03a2e;}
+
+/* PERGUNTA */
+.pergunta{padding:.9rem 0;border-bottom:1px solid var(--border);}
+.pergunta:last-child{border-bottom:none;}
+.perg-txt{font-size:.86rem;color:var(--text);margin-bottom:.8rem;line-height:1.55;}
+.perg-num{font-weight:700;margin-right:.3rem;}
+.esc-wrap{display:flex;flex-direction:column;align-items:center;gap:.25rem;}
+.esc-lbs{display:flex;justify-content:space-between;width:100%;font-size:.66rem;color:var(--muted);padding:0 3px;}
+.esc-btns{display:flex;justify-content:center;gap:.5rem;}
+.eb{width:48px;height:48px;border-radius:50%;border:2px solid var(--border);background:#fff;cursor:pointer;font-size:.92rem;font-weight:700;color:var(--muted);transition:all .13s;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:inherit;}
+.eb:hover{border-color:var(--verde2);color:var(--verde);transform:scale(1.1);}
+.eb.s1{background:#b03a2e;border-color:#b03a2e;color:white;}
+.eb.s2{background:#d35400;border-color:#d35400;color:white;}
+.eb.s3{background:#c8930a;border-color:#c8930a;color:white;}
+.eb.s4{background:#27ae60;border-color:#27ae60;color:white;}
+.eb.s5{background:#1a5f3c;border-color:#1a5f3c;color:white;}
+
+/* FOOTER BTN */
+.footer-send{position:fixed;bottom:0;left:0;right:0;padding:1rem 1.5rem;background:rgba(240,244,241,.95);border-top:1px solid var(--border);backdrop-filter:blur(8px);z-index:98;}
+.footer-inner{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:1rem;}
+.alerta{flex:1;background:#fdf2f0;border:1px solid #f5c6c0;border-radius:8px;padding:.6rem .9rem;font-size:.8rem;color:#b03a2e;display:none;}
+.btn-enviar{background:var(--verde);color:white;border:none;padding:.85rem 2.2rem;border-radius:var(--r);font-size:.95rem;font-weight:600;cursor:pointer;transition:background .2s;font-family:inherit;white-space:nowrap;flex-shrink:0;}
+.btn-enviar:hover{background:var(--verde2);}
+.btn-enviar:disabled{opacity:.5;cursor:not-allowed;}
+
+/* SUCCESS */
+.success-screen{display:none;text-align:center;padding:3rem 1.5rem;}
+.success-icon{width:72px;height:72px;background:var(--verde-pale);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;font-size:2rem;}
+.success-screen h2{font-family:'DM Serif Display',serif;font-size:1.6rem;color:var(--verde);margin-bottom:.75rem;}
+.success-screen p{font-size:.9rem;color:var(--muted);max-width:400px;margin:0 auto;}
+
+@media(max-width:520px){
+  .form-grid{grid-template-columns:1fr;}
+  .eb{width:42px;height:42px;font-size:.82rem;}
+  .esc-btns{gap:.38rem;}
+  .hdr h1{font-size:1.35rem;}
+  .btn-enviar{padding:.8rem 1.4rem;font-size:.88rem;}
+}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-inner">
+    <div class="hdr-tag">Flavor / Lugano · GFSI · FSSC 22000 v6</div>
+    <h1>Sua voz constrói a Qualidade e Segurança dos Alimentos na Flavor/Lugano!</h1>
+    <div class="hdr-card">
+      <p>Segurança de Alimentos não é feita apenas de máquinas e processos; é feita por pessoas e pelas escolhas que fazemos todos os dias.</p>
+      <p>Para continuarmos a evoluir, renovamos o nosso questionário anual. O objetivo não é apenas saber se conhecemos as regras, mas sim entender como elas funcionam na prática do seu dia a dia.</p>
+      <p><strong>O que precisa saber:</strong></p>
+      <ul>
+        <li><strong>Sinceridade é a chave:</strong> Não existem respostas certas ou erradas. Responda o que realmente acontece na sua rotina ou percepção que tem da empresa.</li>
+        <li><strong>Anonimato:</strong> A sua identidade será preservada. O que importa para nós é o resultado do grupo (setor/empresa).</li>
+        <li><strong>Objetivo:</strong> Usaremos as suas respostas para identificar onde precisamos de investir em novas ferramentas, melhores treinamentos ou processos mais simples.</li>
+      </ul>
+      <p>Obrigado por nos ajudar a garantir que cada chocolate que sai da nossa fábrica leve segurança e alegria aos nossos clientes!</p>
+    </div>
+  </div>
+</div>
+
+<div class="prog">
+  <div class="prog-row">
+    <span id="prog-txt">0 de 32 perguntas respondidas</span>
+    <span id="prog-pct">0%</span>
+  </div>
+  <div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+</div>
+
+<div class="wrap">
+
+  <div class="info-card">
+    <h2>Instruções de preenchimento</h2>
+    <ul><li>Leia cada frase atentamente e marque de 1 a 5, onde:</li></ul>
+    <div class="escala-tags">
+      <div class="et"><strong>1</strong> Discordo Fortemente</div>
+      <div class="et"><strong>2</strong> Discordo</div>
+      <div class="et"><strong>3</strong> Nem concordo nem discordo</div>
+      <div class="et"><strong>4</strong> Concordo</div>
+      <div class="et"><strong>5</strong> Concordo Fortemente</div>
+    </div>
+  </div>
+
+  <div class="info-card">
+    <h2>Identificação</h2>
+    <div class="form-grid">
+      <div class="fg">
+        <label>Nome <span style="font-weight:400;color:var(--muted)">(opcional)</span></label>
+        <input type="text" id="f-nome" placeholder="Seu nome (não obrigatório)">
+      </div>
+      <div class="fg">
+        <label>Setor / Área <span class="obr">*</span></label>
+        <input type="text" id="f-setor" placeholder="Ex.: Produção, Qualidade, RH...">
+      </div>
+    </div>
+    <div class="form-grid">
+      <div class="fg">
+        <label>Função / Cargo <span class="obr">*</span></label>
+        <select id="f-cargo">
+          <option value="">Selecione...</option>
+          <option>Auxiliar de Produção</option>
+          <option>Operador de Máquina</option>
+          <option>Líder de Setor</option>
+          <option>Supervisor</option>
+          <option>Coordenador</option>
+          <option>Analista / Técnico</option>
+          <option>Especialista</option>
+          <option>Gerente</option>
+          <option>Diretor</option>
+          <option>Administrativo/Gestão</option>
+          <option>Manutenção</option>
+          <option>P&D</option>
+          <option>Outro</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Turno <span class="obr">*</span></label>
+        <select id="f-turno">
+          <option value="">Selecione...</option>
+          <option>Turno A (manhã)</option>
+          <option>Turno B (tarde)</option>
+          <option>Turno C (noite)</option>
+          <option>Administrativo</option>
+        </select>
+      </div>
+    </div>
+    <div class="nota-obr">Os campos marcados com <span class="obr">*</span> são obrigatórios para que possamos fazer as correlações por grupo.</div>
+  </div>
+
+  <div id="formulario"></div>
+
+  <div id="success-screen" class="section success-screen">
+    <div class="success-icon">✓</div>
+    <h2>Respostas enviadas com sucesso!</h2>
+    <p>Obrigado pela sua participação. As suas respostas foram registradas e contribuirão para melhorar a Cultura de Qualidade e Segurança dos Alimentos na Flavor/Lugano.</p>
+  </div>
+
+</div>
+
+<div class="footer-send" id="footer-send">
+  <div class="footer-inner">
+    <div class="alerta" id="alerta-msg"></div>
+    <button class="btn-enviar" id="btn-enviar" onclick="enviar()">Enviar Respostas →</button>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// CONFIGURAÇÃO — substitua pela URL do seu Google Apps Script
+// Exemplo: https://script.google.com/macros/s/SEU_ID/exec
+// ============================================================
+const SCRIPT_URL = 'SUA_URL_DO_APPS_SCRIPT_AQUI';
+// ============================================================
+
+const DIMS = [
+  { id:'vm', nome:'Visão e Missão', ic:'🎯', cor:'#1a5f3c', desc:'Infraestrutura · Sistema de Gerenciamento · Liderança',
+    perguntas:[
+      'Uma infraestrutura adequada de vestiários, lavatórios, refeitório, áreas de descanso e produtivas são essenciais para cumprimento dos procedimentos e diretrizes de segurança dos alimentos.',
+      'Reduzir os riscos é a melhor medida para garantia de um alimento seguro.',
+      'Treinamentos em procedimentos de segurança dos alimentos devem ser obrigatórios em todos os níveis da organização.',
+      'A disponibilidade de materiais e equipamentos em adequado estado de funcionamento é essencial para o cumprimento dos procedimentos e diretrizes de segurança dos alimentos.',
+      'Objetivos e metas setoriais ajudam a melhorar a conformidade e reduzir riscos de segurança dos alimentos.',
+      'Indicadores de segurança dos alimentos geram reforço positivo de comportamento.',
+      'Indicadores de segurança dos alimentos ajudam a identificar novas formas ou mais seguras de realizar uma determinada tarefa na produção do alimento.',
+      'É importante receber feedback de um superior imediato quando o comportamento não está alinhado com o indicador de segurança dos alimentos.',
+      'A liderança da empresa precisa ter uma visão clara da importância das práticas de segurança dos alimentos.',
+      'A liderança da empresa é fundamental para inspirar os colaboradores sobre a importância das práticas de segurança dos alimentos.',
+      'É importante que a liderança da empresa forneça bons exemplos do comportamento esperado para garantir a segurança dos alimentos.',
+      'É importante que a liderança da empresa veja a segurança do alimento como um valor não negociável.'
+    ]},
+  { id:'pe', nome:'Pessoas', ic:'👥', cor:'#2471a3', desc:'Trabalho em Equipe · Comunicação',
+    perguntas:[
+      'É essencial que as equipes de trabalho sempre se ajudem e auxiliem para garantia da segurança dos alimentos.',
+      'É fundamental que as equipes de trabalho incentivem o comportamento cooperativo para o sucesso das práticas de segurança do alimento.',
+      'É fundamental que comportamentos inseguros sejam ajustados com base nas normas e procedimentos de segurança dos alimentos pelas equipes de trabalho.',
+      'É importante que as equipes de trabalho se esforcem para garantir a segurança dos alimentos.',
+      'É fundamental que a gerência da empresa forneça as informações e orientações adequadas no momento certo sobre as normas e procedimentos de segurança dos alimentos.',
+      'É importante a livre comunicação com a gerência sobre qualquer assunto que afete a segurança dos alimentos.',
+      'É importante a livre comunicação com a gerência sobre qualquer assunto relacionado à segurança dos alimentos.',
+      'É fundamental que a gerência disponibilize tempo para comunicar questões relacionadas à Segurança dos Alimentos em todos os níveis da empresa.'
+    ]},
+  { id:'co', nome:'Consistência', ic:'⚖️', cor:'#8e44ad', desc:'Responsabilidade compartilhada',
+    perguntas:[
+      'Os colaboradores da empresa devem ter "sentimento de dono" com relação aos cuidados sobre a Segurança dos Alimentos e promover uma visão de responsabilidade na escolha de práticas mais seguras.',
+      'É importante que a gerência da empresa cumpra com todas as práticas relacionadas à segurança dos alimentos.',
+      'É fundamental que a gerência da empresa promova uma visão de responsabilidade para as equipes de trabalho ao escolher práticas mais seguras.',
+      'É importante que a gerência enfatize constantemente que a segurança dos alimentos é interdependente, ou seja, todos têm responsabilidades compartilhadas para garantir produtos seguros.'
+    ]},
+  { id:'ad', nome:'Adaptabilidade', ic:'🔧', cor:'#d35400', desc:'Pressão no trabalho · Prioridades',
+    perguntas:[
+      'A rotina de trabalho não interfere para cumprimento dos procedimentos e diretrizes de Segurança dos Alimentos.',
+      'A alta demanda de atividades não interfere no cumprimento dos procedimentos e diretrizes de segurança dos alimentos.',
+      'O estabelecimento de prioridades e prazos de entrega são fundamentais para cumprimento dos procedimentos e diretrizes de segurança dos alimentos.',
+      'Não existe um número mínimo de pessoas necessárias para cumprimento dos procedimentos e diretrizes de segurança dos alimentos.'
+    ]},
+  { id:'pr', nome:'Percepção de Perigos e Riscos', ic:'🛡️', cor:'#0f6e56', desc:'Percepção de risco · Atividades de rotina',
+    perguntas:[
+      'É fundamental não correr riscos, por menores que sejam, que possam afetar a segurança dos alimentos.',
+      'A realização de uma tarefa rápido ou com pressa pode por em risco a segurança dos alimentos.',
+      'É importante que as atividades de rotina não sejam negligenciadas para garantia da segurança dos alimentos.',
+      'É importante que as atividades de rotina não sejam improvisadas para garantia da segurança dos alimentos.'
+    ]}
+];
+
+const TOTAL = DIMS.reduce((a,d)=>a+d.perguntas.length,0);
+let resp = {};
+
+function renderForm(){
+  let html='', qn=1;
+  DIMS.forEach(d=>{
+    html+=`<div class="section"><div class="section-hd" style="background:${d.cor}"><div class="sec-ic">${d.ic}</div><div class="sec-info"><h3>${d.nome}</h3><small>${d.desc} &middot; ${d.perguntas.length} perguntas</small></div></div><div class="section-body">`;
+    d.perguntas.forEach((p,i)=>{
+      const k=`${d.id}_${i}`;
+      html+=`<div class="pergunta"><div class="perg-txt"><span class="perg-num" style="color:${d.cor}">Q${String(qn).padStart(2,'0')}.</span>${p}</div>
+      <div class="esc-wrap"><div class="esc-lbs"><span>Discordo Fortemente</span><span>Concordo Fortemente</span></div>
+      <div class="esc-btns">${[1,2,3,4,5].map(v=>`<button class="eb" id="eb_${k}_${v}" onclick="sel('${k}',${v})" type="button" aria-label="${v}">${v}</button>`).join('')}</div></div></div>`;
+      qn++;
+    });
+    html+=`</div></div>`;
+  });
+  document.getElementById('formulario').innerHTML=html;
+}
+
+function sel(k,v){
+  resp[k]=v;
+  for(let i=1;i<=5;i++){const b=document.getElementById(`eb_${k}_${i}`);if(b)b.className='eb'+(i===v?` s${i}`:'')}
+  const n=Object.keys(resp).length;
+  document.getElementById('prog-txt').textContent=`${n} de ${TOTAL} perguntas respondidas`;
+  const pct=Math.round(n/TOTAL*100);
+  document.getElementById('prog-pct').textContent=pct+'%';
+  document.getElementById('prog-fill').style.width=pct+'%';
+  document.getElementById('alerta-msg').style.display='none';
+}
+
+function mostrarSucesso(){
+  // Esconde tudo exceto a tela de sucesso
+  document.getElementById('formulario').style.display='none';
+  document.getElementById('footer-send').style.display='none';
+  document.querySelectorAll('.info-card').forEach(el=>el.style.display='none');
+  document.getElementById('success-screen').style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+async function enviar(){
+  const setor=document.getElementById('f-setor').value.trim();
+  const cargo=document.getElementById('f-cargo').value;
+  const turno=document.getElementById('f-turno').value;
+  const al=document.getElementById('alerta-msg');
+
+  // Validação dos campos obrigatórios
+  if(!setor||!cargo||!turno){
+    al.textContent='⚠️ Preencha Setor/Área, Função e Turno antes de enviar.';
+    al.style.display='block';
+    return;
+  }
+
+  // Validação das perguntas
+  const totalResp=Object.keys(resp).length;
+  if(totalResp<TOTAL){
+    al.textContent=`⚠️ Responda todas as ${TOTAL} perguntas. Faltam ${TOTAL-totalResp}.`;
+    al.style.display='block';
+    return;
+  }
+  al.style.display='none';
+
+  // Verificar se a URL foi configurada
+  const urlConfigurada = SCRIPT_URL && SCRIPT_URL !== 'https://script.google.com/macros/s/AKfycbwkFEN6pP7vQOLVev0BizZ0ca6l4ktvx94aRIZWY6RSYfrk0bqoW2n0VR0SWF9ZiIFL/exec' && SCRIPT_URL.startsWith('http');
+
+  const btn=document.getElementById('btn-enviar');
+  btn.disabled=true;
+  btn.textContent='Enviando...';
+
+  // Montar array de respostas na ordem correta (Q01 a Q32)
+  const answers=[];
+  DIMS.forEach(d=>d.perguntas.forEach((_,i)=>answers.push(resp[`${d.id}_${i}`]||0)));
+
+  const payload={
+    timestamp: new Date().toISOString(),
+    nome: document.getElementById('f-nome').value.trim()||'Anônimo',
+    cargo, setor, turno,
+    q: answers
+  };
+
+  // Se URL não foi configurada, simula envio local (modo demonstração)
+  if(!urlConfigurada){
+    console.warn('⚠️ SCRIPT_URL não configurada. Operando em modo demonstração.');
+    console.log('Payload que seria enviado:', payload);
+    setTimeout(()=>mostrarSucesso(), 800);
+    return;
+  }
+
+  try{
+    // Google Apps Script requer 'no-cors' pois não retorna cabeçalhos CORS no POST.
+    // A resposta vem opaca (sem corpo legível), mas o dado é gravado na planilha.
+    await fetch(SCRIPT_URL,{
+      method:'POST',
+      mode:'no-cors',
+      body: JSON.stringify(payload),
+      headers:{'Content-Type':'application/json'}
+    });
+    // Com no-cors, fetch nunca rejeita mesmo se o servidor falhar silenciosamente.
+    // Consideramos sucesso se não houve exceção de rede.
+    mostrarSucesso();
+  } catch(err){
+    btn.disabled=false;
+    btn.textContent='Enviar Respostas →';
+    al.innerHTML=`❌ <strong>Não foi possível enviar.</strong><br>
+      Possíveis causas: sem conexão com a internet, URL do Apps Script inválida, ou o script não foi publicado como Web App público.<br>
+      <small style="opacity:.8">Detalhe técnico: ${err.message||err}</small>`;
+    al.style.display='block';
+  }
+}
+
+renderForm();
+</script>
+</body>
+</html>
